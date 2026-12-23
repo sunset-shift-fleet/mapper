@@ -1259,8 +1259,8 @@ public class Example<T> {
     }
 
     public boolean isOrValue() {
-      if (orValue && this.value instanceof Collection<?> collection) {
-        return collection
+      if (orValue && this.value instanceof Collection) {
+        return ((Collection<?>) this.value)
             .stream()
             .filter(item -> item instanceof OrCriteria)
             .map(OrCriteria.class::cast)

@@ -43,7 +43,8 @@ public class Reflections {
     try {
       Class<?> clazz = null;
       //支持直接指定的字段名
-      if (fn instanceof Fn.FnName<?, ?> field) {
+      if (fn instanceof Fn.FnName) {
+        Fn.FnName<?, ?> field = (Fn.FnName<?, ?>) fn;
         if (field.column) {
           return new ClassColumn(field.entityClass, field.name);
         } else {
@@ -51,12 +52,12 @@ public class Reflections {
         }
       }
       //支持指定实体类
-      if (fn instanceof Fn.FnImpl<?, ?> impl) {
-        clazz = impl.entityClass;
-        fn = impl.fn;
+      if (fn instanceof Fn.FnImpl) {
+        clazz = ((Fn.FnImpl<?, ?>) fn).entityClass;
+        fn = ((Fn.FnImpl<?, ?>) fn).fn;
         //避免嵌套多次的情况
-        while (fn instanceof Fn.FnImpl<?, ?> nested) {
-          fn = nested.fn;
+        while (fn instanceof Fn.FnImpl) {
+          fn = ((Fn.FnImpl<?, ?>) fn).fn;
         }
       }
       Method method = fn.getClass().getDeclaredMethod("writeReplace");

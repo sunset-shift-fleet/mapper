@@ -23,19 +23,18 @@ public class LogicalProvider {
   private interface LogicalSqlScript extends SqlScript {
     // TODO: 复用ExampleProvider中的常量，将此常量去除
     String EXAMPLE_SET_CLAUSE_INNER_WHEN =
-        """
-        <set>\
-          <foreach collection="example.setValues" item="setValue">
-            <choose>
-              <when test="setValue.noValue">
-                ${setValue.condition},
-              </when>
-              <when test="setValue.singleValue">
-                ${setValue.condition} = #{setValue.value},
-              </when>
-            </choose>
-          </foreach>
-        </set>""";
+        "<set>" +
+            "  <foreach collection=\"example.setValues\" item=\"setValue\">\n" +
+            "    <choose>\n" +
+            "      <when test=\"setValue.noValue\">\n" +
+            "        ${setValue.condition},\n" +
+            "      </when>\n" +
+            "      <when test=\"setValue.singleValue\">\n" +
+            "        ${setValue.condition} = #{setValue.value},\n" +
+            "      </when>\n" +
+            "    </choose>\n" +
+            "  </foreach>\n" +
+            "</set>";
 
     default String logicalNotEqualCondition(EntityTable entity) {
       EntityColumn logicalColumn = getLogicalColumn(entity);
