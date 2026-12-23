@@ -55,8 +55,8 @@ public class Reflections {
         clazz = impl.entityClass;
         fn = impl.fn;
         //避免嵌套多次的情况
-        while (fn instanceof Fn.FnImpl) {
-          fn = impl.fn;
+        while (fn instanceof Fn.FnImpl<?, ?> nested) {
+          fn = nested.fn;
         }
       }
       Method method = fn.getClass().getDeclaredMethod("writeReplace");
