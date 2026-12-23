@@ -30,37 +30,40 @@ import java.util.stream.Collectors;
 public class ExampleProvider {
   // @formatter:off
   private static final String EXAMPLE_SET_CLAUSE_INNER_WHEN =
-          "<set>" +
-          "  <foreach collection=\"example.setValues\" item=\"setValue\">\n" +
-          "    <choose>\n" +
-          "      <when test=\"setValue.noValue\">\n" +
-          "        ${setValue.condition},\n" +
-          "      </when>\n" +
-          "      <when test=\"setValue.singleValue\">\n" +
-          "        ${setValue.condition} = #{setValue.value},\n" +
-          "      </when>\n" +
-          "    </choose>\n" +
-          "  </foreach>\n" +
-          "</set>";
+          """
+          <set>\
+            <foreach collection="example.setValues" item="setValue">
+              <choose>
+                <when test="setValue.noValue">
+                  ${setValue.condition},
+                </when>
+                <when test="setValue.singleValue">
+                  ${setValue.condition} = #{setValue.value},
+                </when>
+              </choose>
+            </foreach>
+          </set>""";
 
   private static final String EXAMPLE_WHERE_CLAUSE_INNER_WHEN =
-          "            <when test=\"criterion.noValue\">\n" +
-          "              AND ${criterion.condition}\n" +
-          "            </when>\n" +
-          "            <when test=\"criterion.singleValue\">\n" +
-          "              AND ${criterion.condition} #{criterion.value}\n" +
-          "            </when>\n" +
-          "            <when test=\"criterion.betweenValue\">\n" +
-          "              AND ${criterion.condition} #{criterion.value} AND\n" +
-          "              #{criterion.secondValue}\n" +
-          "            </when>\n" +
-          "            <when test=\"criterion.listValue\">\n" +
-          "              AND ${criterion.condition}\n" +
-          "              <foreach close=\")\" collection=\"criterion.value\" item=\"listItem\"\n" +
-          "                open=\"(\" separator=\",\">\n" +
-          "                #{listItem}\n" +
-          "              </foreach>\n" +
-          "            </when>\n";
+          """
+                      <when test="criterion.noValue">
+                        AND ${criterion.condition}
+                      </when>
+                      <when test="criterion.singleValue">
+                        AND ${criterion.condition} #{criterion.value}
+                      </when>
+                      <when test="criterion.betweenValue">
+                        AND ${criterion.condition} #{criterion.value} AND
+                        #{criterion.secondValue}
+                      </when>
+                      <when test="criterion.listValue">
+                        AND ${criterion.condition}
+                        <foreach close=")" collection="criterion.value" item="listItem"
+                          open="(" separator=",">
+                          #{listItem}
+                        </foreach>
+                      </when>
+          """;
 
   /**
    * example 结构的动态 SQL 查询条件，用于接口参数只有一个 Example 对象时

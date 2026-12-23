@@ -38,7 +38,7 @@ public class JpaEntityColumnFactory implements EntityColumnFactory {
     Optional<List<EntityColumn>> optionalEntityColumns = chain.createEntityColumn(entityTable, field);
     if (field.isAnnotationPresent(Transient.class)) {
       return Optional.empty();
-    } else if (!optionalEntityColumns.isPresent()) {
+    } else if (optionalEntityColumns.isEmpty()) {
       //没有 @Transient 注解的字段都认为是表字段，不自动排除字段，字段名默认驼峰转下划线
       optionalEntityColumns = Optional.of(Arrays.asList(EntityColumn.of(field).column(Style.getDefaultStyle().columnName(entityTable, field))));
     }
